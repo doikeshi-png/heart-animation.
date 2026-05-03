@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>для грустного кодера</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+/* сердечки на весь экран */
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(white 1px, transparent 1px);
+background-size:40px 40px;
+opacity:0.15;
+z-index:0;
+}
+
+.container{
+position:relative;
+z-index:1;
+margin-top:80px;
+}
+
+img{
+width:260px;
+border-radius:15px;
+margin:20px;
+}
+
+button{
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:12px;
+margin:20px;
+cursor:pointer;
+}
+
+#yes{
+background:white;
+color:black;
+}
+
+#no{
+background:gray;
+color:white;
+position:absolute;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Text Animation</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #05050a;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .heart {
+      position: relative;
+      width: 700px;
+      height: 700px;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      color: #ffb6d5;
+      font-size: 18px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-shadow:
+        0 0 5px #ff6fb1,
+        0 0 10px #ff6fb1,
+        0 0 20px #ff2f92;
+      transform: translate(-50%, -50%);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        opacity: 0.55;
+        filter: blur(0.2px);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="heart" id="heart"></div>
+
+  <script>
+    const heart = document.getElementById("heart");
+    const text = "I love you";
+    const count = 120;
+
+    const words = [];
+
+    for (let i = 0; i < count; i++) {
+      const span = document.createElement("span");
+      span.className = "word";
+      span.textContent = text;
+      heart.appendChild(span);
+
+      words.push({
+        el: span,
+        offset: (i / count) * Math.PI * 2
+      });
+    }
+
+    let time = 0;
+
+    function heartPoint(t) {
+      // Классическая формула сердца
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y =
+        13 * Math.cos(t) -
+        5 * Math.cos(2 * t) -
+        2 * Math.cos(3 * t) -
+        Math.cos(4 * t);
+
+      return { x, y };
+    }
+
+    function animate() {
+      time += 0.012;
+
+      words.forEach((word, i) => {
+        const t = word.offset + time;
+
+        const p = heartPoint(t);
+
+        const scale = 18;
+        const x = p.x * scale;
+        const y = -p.y * scale;
+
+        // Глубина, чтобы было похоже на 3D-движение
+        const depth = Math.sin(t + time) * 120;
+        const size = 14 + Math.sin(t) * 4;
+
+        word.el.style.transform = `
+          translate(-50%, -50%)
+          translate3d(${x}px, ${y}px, ${depth}px)
+          rotate(${t}rad)
+        `;
+
+        word.el.style.fontSize = `${size + 6}px`;
+        word.el.style.opacity = 0.45 + Math.abs(Math.sin(t)) * 0.55;
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
